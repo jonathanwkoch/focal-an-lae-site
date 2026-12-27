@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Focal an Lae</title>
+<meta property="og:title" content="Focal an Lae">
+<meta property="og:description" content="An Irish word a day, on your home screen.">
+<link rel="stylesheet" href="style.css">
+<!-- Where links shared from the app point (DeepLink.shareURL). With the app
+     installed, iOS opens it directly and this page never loads. Everyone else
+     lands here and is sent on to the App Store. -->
+</head>
+<body>
+<main>
+  <h1>Focal an Lae</h1>
+  <p class="lede">Someone shared an Irish word with you.</p>
+  <ul class="links">
+    <li><a href="https://apps.apple.com/app/id6785326386">Get Focal an Lae on the App Store</a></li>
+    <li id="open" hidden><a>Already have it? Open the word in the app</a></li>
+  </ul>
+</main>
+<script>
+  const id = new URLSearchParams(location.search).get("id");
+  if (/^\d+$/.test(id ?? "")) {
+    const item = document.getElementById("open");
+    item.querySelector("a").href = "gaeilgewotd://word/" + id;
+    item.hidden = false;
+  }
+  // Last, so the links above are there for anyone who comes back.
+  location.replace("https://apps.apple.com/app/id6785326386");
+</script>
+</body>
+</html>
